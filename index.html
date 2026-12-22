@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tash Boutique | Portfolio</title>
+<style>
+  :root {
+    --plum: #4a1942;
+    --coral: #d9534f;
+    --cream: #fff7ef;
+    --gold: #f2b84b;
+    --ink: #33202f;
+  }
+  * { box-sizing: border-box; }
+  @page { size: A4; margin: 0; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    color: var(--ink);
+    background: var(--cream);
+    font-family: "DejaVu Sans", Arial, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-family: Georgia, "DejaVu Serif", serif; }
+  .page {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .cover {
+    padding: 19mm 20mm 17mm;
+    color: white;
+    background:
+      radial-gradient(ellipse at 92% 8%, rgba(242,184,75,.25), transparent 34%),
+      linear-gradient(150deg, #4a1942 0%, #70244f 58%, #d9534f 100%);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 700 15px Georgia, serif;
+    letter-spacing: .03em;
+  }
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 50%;
+    color: var(--gold);
+    font: 20px Georgia, serif;
+  }
+  .cover-kicker {
+    margin-top: 37mm;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    max-width: 154mm;
+    margin-top: 7mm;
+    font-size: 42px;
+    line-height: 1.08;
+    letter-spacing: -.03em;
+  }
+  .cover-copy {
+    max-width: 117mm;
+    margin-top: 8mm;
+    color: rgba(255,255,255,.86);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .cover-art {
+    position: absolute;
+    right: -14mm;
+    bottom: 38mm;
+    width: 112mm;
+    height: 112mm;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 50%;
+    background: repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 8px, transparent 8px 16px);
+  }
+  .cover-art::before, .cover-art::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 50%;
+  }
+  .cover-art::before { inset: 12mm; }
+  .cover-art::after { inset: 24mm; border-color: rgba(242,184,75,.6); }
+  .dress-symbol {
+    z-index: 1;
+    color: var(--gold);
+    font: 112px Georgia, serif;
+    transform: rotate(-8deg);
+  }
+  .cover-note {
+    position: absolute;
+    z-index: 2;
+    right: 56mm;
+    bottom: 56mm;
+    width: 44mm;
+    padding: 8mm 6mm;
+    color: var(--plum);
+    background: var(--gold);
+    border-radius: 50%;
+    text-align: center;
+    font: italic 13px/1.35 Georgia, serif;
+    transform: rotate(8deg);
+  }
+  .cover-bottom {
+    position: absolute;
+    right: 20mm;
+    bottom: 18mm;
+    left: 20mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    border-top: 1px solid rgba(255,255,255,.38);
+    padding-top: 5mm;
+    color: rgba(255,255,255,.78);
+    font-size: 9px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .collection {
+    padding: 17mm 17mm 15mm;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(217,83,79,.09), transparent 32%),
+      var(--cream);
+  }
+  .collection .brand { color: var(--plum); }
+  .eyebrow {
+    margin-top: 13mm;
+    color: var(--coral);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+  }
+  .collection h2 {
+    margin-top: 3mm;
+    color: var(--plum);
+    font-size: 31px;
+    letter-spacing: -.025em;
+  }
+  .intro {
+    max-width: 155mm;
+    margin-top: 4mm;
+    color: #665661;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5mm;
+    margin-top: 10mm;
+  }
+  .card {
+    overflow: hidden;
+    min-height: 91mm;
+    border: 1px solid rgba(74,25,66,.08);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 14px rgba(74,25,66,.08);
+  }
+  .art {
+    height: 43mm;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .art::after {
+    content: "";
+    width: 32mm;
+    height: 32mm;
+    position: absolute;
+    border: 1px solid rgba(74,25,66,.12);
+    border-radius: 50%;
+  }
+  .art span {
+    z-index: 1;
+    font: 64px Georgia, serif;
+    filter: drop-shadow(0 3px 1px rgba(74,25,66,.12));
+  }
+  .art-one { background: repeating-linear-gradient(45deg,#ffd9d2 0 8px,#ffe9e4 8px 16px); }
+  .art-two { background: radial-gradient(#f2b84b 2px,#fff0cc 3px) 0 0/14px 14px; }
+  .art-three { background: repeating-linear-gradient(90deg,#e6d5f0 0 10px,#f3eaf8 10px 20px); }
+  .card-copy { padding: 5mm 4mm 5mm; }
+  .card h3 {
+    color: var(--plum);
+    font-size: 14px;
+    line-height: 1.25;
+  }
+  .card p {
+    margin-top: 3mm;
+    color: #665661;
+    font-size: 9px;
+    line-height: 1.6;
+  }
+  .craft {
+    margin-top: 9mm;
+    padding: 7mm 8mm;
+    border-left: 3px solid var(--coral);
+    background: #f8e9e4;
+  }
+  .craft h3 { color: var(--plum); font-size: 17px; }
+  .craft p { margin-top: 2mm; color: #665661; font-size: 10px; line-height: 1.7; }
+  .tags { display: flex; flex-wrap: wrap; gap: 2mm; margin-top: 4mm; }
+  .tags span {
+    padding: 1.5mm 3mm;
+    border: 1px dashed var(--coral);
+    border-radius: 20px;
+    color: var(--plum);
+    font-size: 8px;
+    font-weight: 700;
+  }
+  .contact {
+    margin-top: 9mm;
+    padding-top: 6mm;
+    border-top: 1px solid rgba(74,25,66,.2);
+  }
+  .contact h3 { color: var(--plum); font-size: 18px; }
+  .contact > p { margin-top: 2mm; color: #665661; font-size: 9px; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 8mm;
+    margin-top: 4mm;
+    font-size: 9px;
+  }
+  .contact-grid div { color: #665661; }
+  .contact-grid strong { color: var(--plum); }
+  .contact-grid a { color: var(--plum); text-decoration: none; }
+  .footer {
+    position: absolute;
+    right: 17mm;
+    bottom: 8mm;
+    left: 17mm;
+    display: flex;
+    justify-content: space-between;
+    color: #826f7c;
+    font-size: 8px;
+  }
+</style>
+</head>
+<body>
+  <main>
+    <section class="page cover">
+      <div class="brand"><span class="brand-mark">T</span><span>TASH BOUTIQUE</span></div>
+      <p class="cover-kicker">Handcrafted fashion · Portfolio 2026</p>
+      <h1>Made by hand,<br>made to feel like you.</h1>
+      <p class="cover-copy">Fresh designs and careful handcrafted sewing, for outfits you'll love wearing again and again.</p>
+      <div class="cover-art" aria-hidden="true"><span class="dress-symbol">✿</span></div>
+      <div class="cover-note">Thoughtfully<br>stitched,<br>just for you</div>
+      <div class="cover-bottom"><span>Made with care, one stitch at a time</span><span>01 / 02</span></div>
+    </section>
+
+    <section class="page collection">
+      <div class="brand"><span class="brand-mark">T</span><span>TASH BOUTIQUE</span></div>
+      <p class="eyebrow">A little look at what we make</p>
+      <h2>Featured creations</h2>
+      <p class="intro">At Tash Boutique, we love dreaming up new designs and bringing them to life. Every piece gets patient, hands-on attention, from the first sketch to the final hem.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="art art-one" aria-hidden="true"><span>♧</span></div>
+          <div class="card-copy"><h3>Bloom Dress</h3><p>A light, flowy dress for sunny days and sweet celebrations.</p></div>
+        </article>
+        <article class="card">
+          <div class="art art-two" aria-hidden="true"><span>✿</span></div>
+          <div class="card-copy"><h3>Everyday Charm Blouse</h3><p>Easy, comfy and pretty, from work mornings to weekend outings.</p></div>
+        </article>
+        <article class="card">
+          <div class="art art-three" aria-hidden="true"><span>❋</span></div>
+          <div class="card-copy"><h3>Festive Grace Set</h3><p>An elegant look with handcrafted details for your special moments.</p></div>
+        </article>
+      </div>
+
+      <div class="craft">
+        <h3>Stitched with heart</h3>
+        <p>New designs, handcrafted sewing, and careful finishing come together to make pieces that feel personal and made to be worn again and again.</p>
+        <div class="tags"><span>New designs</span><span>Handcrafted sewing</span><span>Made with care</span></div>
+      </div>
+
+      <div class="contact">
+        <h3>Let's create something lovely</h3>
+        <p>Got an idea or a favourite fabric? We'd love to hear it.</p>
+        <div class="contact-grid">
+          <div><strong>WhatsApp</strong> · <a href="https://wa.me/60000000000">+60 00-000 0000</a></div>
+          <div><strong>Email</strong> · <a href="mailto:hello@example.com">hello@example.com</a></div>
+          <div><strong>Visit</strong> · Your boutique address here</div>
+          <div><strong>Custom ideas</strong> · Let's make it yours</div>
+        </div>
+      </div>
+      <div class="footer"><span>© 2026 Tash Boutique</span><span>02 / 02</span></div>
+    </section>
+  </main>
+</body>
+</html>
